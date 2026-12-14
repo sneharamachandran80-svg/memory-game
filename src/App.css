@@ -1,0 +1,315 @@
+.game-container {
+  min-height: 100vh;
+  padding: 35px 20px;
+  background: linear-gradient(135deg, #f3edff, #eaf4ff, #fff0f5);
+}
+
+.game-content {
+  max-width: 950px;
+  margin: auto;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.game-title {
+  font-size: 2.6rem !important;
+  font-weight: 800 !important;
+  color: #45217a;
+}
+
+.title-icon {
+  margin-right: 12px;
+}
+
+.game-subtitle {
+  color: #77728a;
+  margin-top: 8px !important;
+  font-size: 1rem !important;
+}
+
+/* Statistics */
+
+.stats-grid {
+  margin-bottom: 25px !important;
+}
+
+.stat-card {
+  min-height: 120px;
+  padding: 18px !important;
+  border-radius: 20px !important;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(80, 50, 120, 0.08) !important;
+}
+
+.stat-icon {
+  font-size: 28px !important;
+  margin-bottom: 5px;
+}
+
+.purple {
+  color: #8b5cf6;
+}
+
+.blue {
+  color: #3b82f6;
+}
+
+.orange {
+  color: #f59e0b;
+}
+
+.stat-label {
+  color: #8b879d !important;
+  font-size: 0.85rem !important;
+}
+
+.stat-value {
+  color: #30234f !important;
+  font-weight: 800 !important;
+  font-size: 1.5rem !important;
+}
+
+.best-score {
+  margin-top: 12px !important;
+}
+
+/* Toolbar */
+
+.game-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.level-chip {
+  background: #7c3aed !important;
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+.pairs-text {
+  color: #6b6480;
+  font-size: 0.9rem !important;
+}
+
+.restart-button {
+  border-radius: 12px !important;
+  border-color: #b7a2e6 !important;
+  color: #6844a3 !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+/* Board */
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  perspective: 1000px;
+}
+
+.game-board.large-board {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.game-card {
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.game-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #8b5cf6, #6338c9);
+  color: white;
+  box-shadow: 0 5px 12px rgba(100, 65, 170, 0.18);
+  border: 3px solid white;
+}
+
+.card-front span {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.card-front:hover {
+  background: linear-gradient(135deg, #9b72f8, #7648df);
+}
+
+.card-back {
+  background: white;
+  transform: rotateY(180deg);
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  box-shadow: 0 5px 15px rgba(100, 65, 170, 0.12);
+  border: 3px solid #e5d8ff;
+}
+
+.game-card.matched .card-back {
+  background: #e8fff1;
+  border-color: #75daa0;
+  animation: matchPulse 0.4s ease;
+}
+
+.game-card.matched {
+  cursor: default;
+}
+
+/* Win panel */
+
+.win-card {
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(80, 50, 120, 0.12);
+  animation: appear 0.5s ease;
+}
+
+.win-title {
+  font-size: 2rem !important;
+  font-weight: 800 !important;
+  color: #6338c9;
+}
+
+.win-description {
+  color: #77728a;
+  margin-top: 10px !important;
+}
+
+.win-score {
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #f59e0b;
+  margin: 15px 0 22px !important;
+}
+
+.play-again-button,
+.next-level-button {
+  padding: 12px 24px !important;
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+.play-again-button {
+  background: #7c3aed !important;
+}
+
+.next-level-button {
+  background: #2563eb !important;
+}
+
+/* Footer */
+
+.game-footer {
+  text-align: center;
+  margin-top: 28px !important;
+  color: #888099;
+  font-size: 0.9rem !important;
+}
+
+/* Animations */
+
+@keyframes matchPulse {
+  0% {
+    transform: rotateY(180deg) scale(1);
+  }
+
+  50% {
+    transform: rotateY(180deg) scale(1.08);
+  }
+
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .game-container {
+    padding: 20px 12px;
+  }
+
+  .game-title {
+    font-size: 1.8rem !important;
+  }
+
+  .game-board {
+    gap: 10px;
+  }
+
+  .game-board.large-board {
+    gap: 8px;
+  }
+
+  .card-front,
+  .card-back {
+    border-radius: 12px;
+  }
+
+  .card-front {
+    border-width: 2px;
+  }
+
+  .card-back {
+    border-width: 2px;
+  }
+
+  .stat-card {
+    min-height: 100px;
+    padding: 12px !important;
+  }
+
+  .stat-value {
+    font-size: 1.2rem !important;
+  }
+
+  .game-toolbar {
+    gap: 10px;
+  }
+
+  .pairs-text {
+    font-size: 0.75rem !important;
+  }
+}
